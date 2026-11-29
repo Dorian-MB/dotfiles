@@ -122,16 +122,18 @@ Le plus pratique : du SQL directement sur le fichier (la table porte le nom du f
 ```bash
 qsv sqlp ventes.csv 'select ville, avg(age) as moy from ventes group by ville order by moy desc'
 qsv sqlp a.csv b.csv 'select * from a join b using (id)'
+qsv select Doors $csv | qsv frequency | qsv sqlp - "select * from _t_1"
 ```
 
-Enchaîner : `qsv search -s ville paris f.csv | qsv sort -s age -N | qsv table`.
+Enchaîner : `qsv search -s ville paris f.csv | qsv sort -s age -N | qsv lens`.
 
-## csvlens — regarder un CSV
+## csvlens / qsv lens — regarder un CSV
 
 ```bash
 csvlens f.csv
-csvlens -d ';' f.csv         # séparateur ; (-t : tabulation)
-qsv stats f.csv | csvlens    # explorer la sortie d'une autre commande
+qsv lens f.csv
+qsv lens -d ';' f.csv         # séparateur ; (-t : tabulation)
+qsv stats f.csv | qsv lens    # explorer la sortie d'une autre commande
 ```
 
 Touches : `hjkl` ou flèches pour bouger, `/` chercher, `&` filtrer les lignes, `*` filtrer les colonnes, `H` aide, `q` quitter.
