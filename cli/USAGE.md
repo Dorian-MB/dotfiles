@@ -129,8 +129,9 @@ qsv select Doors $csv | qsv frequency | qsv sqlp - "select * from _t_1"
 qsv [select/filtre/etc...] -o new.csv
 qsv sqlp ventes.csv "select montant from ventes where ville not null" -o villes_non_null.scv 
 ```
+aussi possible `>`: `qsv select montant ventes.csv > montant.csv`
 
-Enchaîner : `qsv search -s ville paris f.csv | qsv sort -s age -N | qsv lens`.
+> Enchaîner : `qsv search -s ville paris f.csv | qsv sort -s age -N | qsv lens`.
 
 ## csvlens / qsv lens — regarder un CSV
 
