@@ -118,11 +118,16 @@ qsv input -d ';' f.csv > propre.csv      # lire un CSV à ;
 ```
 
 Le plus pratique : du SQL directement sur le fichier (la table porte le nom du fichier sans `.csv`) :
-
 ```bash
 qsv sqlp ventes.csv 'select ville, avg(age) as moy from ventes group by ville order by moy desc'
 qsv sqlp a.csv b.csv 'select * from a join b using (id)'
 qsv select Doors $csv | qsv frequency | qsv sqlp - "select * from _t_1"
+```
+
+**Enregistrer l'output**
+```bash
+qsv [select/filtre/etc...] -o new.csv
+qsv sqlp ventes.csv "select montant from ventes where ville not null" -o villes_non_null.scv 
 ```
 
 Enchaîner : `qsv search -s ville paris f.csv | qsv sort -s age -N | qsv lens`.
