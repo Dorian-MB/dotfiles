@@ -25,6 +25,9 @@ font-thicken-strength = 0
 # theme = Catppuccin Latte
 theme = Catppuccin Macchiato
 
+# shader
+custom-shader = ~/.config/ghostty/shaders/space.glsl
+
 # background: (opacity of image is back_opacity * img_opacity)
 background-image-fit = cover
 # background-image = "path/to/your/png-or-jpg/file"
