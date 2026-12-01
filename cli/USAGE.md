@@ -37,10 +37,13 @@ rg -g '*.lua' -g '!lazy-lock*' require   # filtrer par glob, ! = exclure
 rg -l TODO                   # seulement les noms de fichiers
 rg -c TODO                   # nombre de correspondances par fichier
 rg -C 3 error                # 3 lignes de contexte (-A après, -B avant)
-rg -uu secret                # inclure fichiers cachés et ignorés
 rg -o 'v[0-9]+\.[0-9]+'      # n'afficher que la partie trouvée
 rg 'fn (\w+)' -r '$1' -o     # remplacer dans l'affichage (ne modifie rien)
 rg -U 'start.*\n.*end'       # regex sur plusieurs lignes
+rg -u secret                 # fichiers d'exclusion (.gitignore, .ignore, etc.).
+rg -uu secret                # inclure fichiers cachés et ignorés
+rg -uuu secret               # Désactive tous les filtres, dont fichiers binaires
+rg --hidden secret           # fichiers cachés
 ```
 
 Remplacer dans les fichiers : `rg -l ancien | xargs sed -i 's/ancien/nouveau/g'` (macOS : `sed -i ''`).
