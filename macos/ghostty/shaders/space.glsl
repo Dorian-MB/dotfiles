@@ -44,20 +44,26 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
         // each layer zooms at a different depth — parallax
         float depth = 0.4 + fi * 0.5;
-        float zoom = 1.0 + mod(t * FLY_SPEED * depth, 1.0);
-
-        // expand UV outward from center over time
-        vec2 zoomedUV = centeredUV / zoom;
-
         float scale = DENSITY * (1.0 + fi * 0.4);
-        vec2 gridUV = zoomedUV * scale;
-        vec2 cellID = floor(gridUV);
-        vec2 cellUV = fract(gridUV);
 
         // fade out stars as they fly past the edges
         float edgeFade = 1.0 - smoothstep(0.3, 0.8, length(centeredUV));
 
-        brightness += starCell(cellID, cellUV, fi, t) * (1.0 - fi * 0.2) * edgeFade;
+        // two copies half a cycle apart, crossfaded: each is invisible when its
+        // zoom wraps from 2 back to 1, so the reset never shows
+        for (int k = 0; k < 2; k++) {
+            float fk = float(k);
+            float ph = fract(t * FLY_SPEED * depth + fk * 0.5);
+            float zoom = exp2(ph);                  // 1 -> 2, constant apparent speed
+            float w = 1.0 - abs(ph * 2.0 - 1.0);    // weights of both copies sum to 1
+
+            // expand UV outward from center over time
+            vec2 gridUV = centeredUV / zoom * scale;
+            vec2 cellID = floor(gridUV) + fk * 31.0; // different stars per copy
+            vec2 cellUV = fract(gridUV);
+
+            brightness += starCell(cellID, cellUV, fi, t) * (1.0 - fi * 0.2) * edgeFade * w;
+        }
     }
 
     vec4 term = texture(iChannel0, uv);
