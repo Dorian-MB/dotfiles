@@ -23,7 +23,7 @@ Arguments: $ARGUMENTS
    Wait for all of them (Yield).
 4. **Write the CRA** from their answers only, in French:
    - at most 10 bullet points, about 15 words each;
-   - passive voice, no subject pronoun (« Les données ont été analysées… », never « Il a analysé… »), neutral tone,
+   - passive voice, no subject pronoun (« Analyse des données… », never « Il a analysé… »), neutral tone,
      general: no file names, commands, IPs or identifiers;
    - merge related work, drop « rien », order by importance;
    - title line: `Compte rendu du <JJ/MM>`.
