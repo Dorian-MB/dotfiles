@@ -26,7 +26,17 @@ slug=$(basename "$file" .md)
 prompt="Lis $rel et exécute la tâche qu'il décrit."
 [ "$mode" = "--savvy" ] && prompt="/savvy-flow $prompt"
 
-if [ "${HERDR_ENV:-}" = 1 ] && command -v herdr >/dev/null; then
+# tuios avant herdr : tuios exporte aussi HERDR_ENV=1 (compat herdr)
+if [ "${TUIOS_ENV:-}" = 1 ] && command -v tuios >/dev/null; then
+  # onglet herdr = workspace tuios : premier workspace 1..9 sans fenêtre
+  used=$(tuios list-workspaces --json | jq -r '.workspaces[] | select(.window_count > 0) | .workspace')
+  ws=$(for i in 1 2 3 4 5 6 7 8 9; do grep -qx "$i" <<<"$used" || { echo "$i"; break; }; done)
+  [ -n "$ws" ] || { echo "handoff: aucun workspace tuios libre (1-9)" >&2; exit 1; }
+  pane=$(tuios start-agent claude --workspace "$ws" --cwd "$PWD" --name "$slug" --prompt "$prompt" --no-wait --print-id)
+  tuios set-workspace-name "$ws" "$slug" >/dev/null || true
+  tuios select-workspace "$ws" >/dev/null
+  echo "handoff: workspace $ws '$slug' ouvert (pane $pane)"
+elif [ "${HERDR_ENV:-}" = 1 ] && command -v herdr >/dev/null; then
   pane=$(herdr tab create --cwd "$PWD" --label "$slug" --focus | jq -r '.result.root_pane.pane_id // empty')
   [ -n "$pane" ] || { echo "handoff: herdr tab create failed" >&2; exit 1; }
   # herdr types the command into the shell as one line: quote it ourselves

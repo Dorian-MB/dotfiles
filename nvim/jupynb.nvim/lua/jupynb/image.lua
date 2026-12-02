@@ -69,7 +69,8 @@ end
 
 ---Graphics escapes travel from Neovim to the terminal emulator untouched; a
 ---multiplexer in between has to be told to forward them, otherwise it eats
----them (tmux) or refuses to render them (herdr).
+---them (tmux) or refuses to render them (herdr). tuios forwards them as is,
+---but also exports the HERDR_* variables, so it must be ruled out first.
 local function tmux_forwards_graphics()
   local ok, res = pcall(function()
     return vim.system({ "tmux", "show", "-Apv", "allow-passthrough" }, { text = true }):wait(1000)
@@ -118,7 +119,7 @@ function M.blocker()
   if vim.env.TMUX and vim.env.TMUX ~= "" and not tmux_forwards_graphics() then
     reason = "tmux is swallowing the graphics escape codes"
     fix = "add `set -g allow-passthrough on` to your tmux.conf, then restart the tmux server"
-  elseif vim.env.HERDR_PANE_ID and not herdr_forwards_graphics() then
+  elseif vim.env.HERDR_PANE_ID and not vim.env.TUIOS_ENV and not herdr_forwards_graphics() then
     reason = "herdr does not forward kitty graphics yet"
     fix =
       "add `kitty_graphics = true` under `[experimental]` in ~/.config/herdr/config.toml, then `herdr server reload-config`"

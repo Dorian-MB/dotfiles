@@ -1,6 +1,6 @@
 # handoff
 
-Confie une tâche à une **nouvelle session Claude Code**, dans un nouvel onglet herdr. La session actuelle reste intacte, et la nouvelle démarre avec un contexte minimal : seulement la tâche et ce qui, dans la conversation, lui est utile.
+Confie une tâche à une **nouvelle session Claude Code**, dans un nouvel onglet herdr (ou un nouveau workspace tuios). La session actuelle reste intacte, et la nouvelle démarre avec un contexte minimal : seulement la tâche et ce qui, dans la conversation, lui est utile.
 
 | Commande | Action |
 |---|---|
@@ -9,7 +9,7 @@ Confie une tâche à une **nouvelle session Claude Code**, dans un nouvel onglet
 | `/handoff --clear [slug]` | Supprime un fichier de tâche (par défaut, le plus récent) |
 | `/handoff --clear-all` | Supprime tous les fichiers de tâche du projet |
 
-Déroulement : Claude écrit `.claude/tasks/<slug>.md`, puis ouvre l'onglet tout de suite, sans demander de validation (il affiche le chemin du fichier). Hors de herdr, la session démarre en arrière-plan (`claude --bg`), et on la rejoint avec `claude attach <id>`.
+Déroulement : Claude écrit `.claude/tasks/<slug>.md`, puis ouvre l'onglet tout de suite, sans demander de validation (il affiche le chemin du fichier). Dans tuios, il prend le premier workspace libre (1 à 9), le nomme `<slug>` et y lance `tuios start-agent claude`. Hors de herdr et de tuios, la session démarre en arrière-plan (`claude --bg`), et on la rejoint avec `claude attach <id>`.
 
 | Fichier | Rôle |
 |---|---|

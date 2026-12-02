@@ -80,6 +80,7 @@ function M.check()
     -- a multiplexer sits between Neovim and the terminal
     local img = require("jupynb.image")
     local muxer = (vim.env.TMUX and vim.env.TMUX ~= "" and "tmux")
+      or (vim.env.TUIOS_ENV and "tuios") -- before herdr: tuios also sets HERDR_*
       or (vim.env.HERDR_PANE_ID and "herdr")
       or (vim.env.STY and "screen")
       or (vim.env.ZELLIJ and "zellij")

@@ -135,6 +135,9 @@ leader_key = "ctrl+w"
 launcher = []
 
 [keybindings.prefix_mode]
+# s : aller dans la sidebar (sortir : Échap ou s). Le scrollback passe par ctrl+p.
+focus_sidebar = ["s"]
+prefix_scrollback = []
 # Panes (fenêtres tuios)
 prefix_window = ["c"]
 prefix_next_window = ["space"]
@@ -195,6 +198,16 @@ switch_session_9 = ["ctrl+9"]
 
 # alt / alt+shift libérés pour AeroSpace : tout passe par le préfixe.
 [keybindings.window_management]
+# 1..9 = workspace N (onglet herdr), pas fenêtre N
+select_window_1 = []
+select_window_2 = []
+select_window_3 = []
+select_window_4 = []
+select_window_5 = []
+select_window_6 = []
+select_window_7 = []
+select_window_8 = []
+select_window_9 = []
 next_agent = ["a"]
 prev_agent = ["A"]
 next_session = []
