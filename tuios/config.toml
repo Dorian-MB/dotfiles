@@ -262,6 +262,7 @@ tiling_scheme = "spiral"
 gap = 0
 dockbar_position = "top"
 dock_compact = true
+kitty_placeholders = "on"
 
 [appearance.scrollbar]
 style = "track"
@@ -271,13 +272,21 @@ enabled = true
 
 [appearance.sidebar]
 enabled = true
+# section visible dans la sidebar
+# sections = "sessions:25,terminals,files:25,pane,agents:34,spacer"
+sections = "sessions:25,files:25,agents:50,spacer"
 position = "left"
 width = 24
 header_case = "lowercase"
 row_style = "pill"
 header_style = "auto"
-density = "normal"
+density = "roomy"
 folder_click = "navigate"
+
+[appearance.sidebar.pane]
+title = "zsh"
+command = "zsh"
+height = 15
 
 [spotlight]
 enabled = false
