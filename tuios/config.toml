@@ -262,10 +262,10 @@ send_to_workspace_9 = []
 # new_session = ["N"]
 
 [appearance]
-theme = "catppuccin_frappe"
+theme = ""
 border_style = "rounded"
-frame_panels = false
-pane_overlays = false
+frame_panels = true
+pane_overlays = true
 window_title_style = "pill"
 hide_window_buttons = true
 window_button_style = "dots"
@@ -276,6 +276,16 @@ gap = 0
 dockbar_position = "top"
 dock_compact = true
 kitty_placeholders = "on"
+glyphs = "heavy"
+overlay_border_color = "#10879f"
+window_title_position = "top"
+window_title_align = "auto"
+shared_borders = false
+drop_preview = "outline"
+border_gradient_angle = 45
+master_grid = true
+dim_foreground = true
+session_border = false
 
 [appearance.scrollbar]
 style = "track"
