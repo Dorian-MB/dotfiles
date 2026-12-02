@@ -63,3 +63,6 @@ keybind = cmd+[=goto_split:previous
 # run= [
 #   "layout tiling",
 # ]
+
+# local, never committed (personal paths): background-image etc.
+config-file = ?config.local

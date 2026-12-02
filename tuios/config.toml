@@ -285,6 +285,7 @@ drop_preview = "outline"
 border_gradient_angle = 45
 master_grid = true
 dim_foreground = true
+modal_dim = 0
 session_border = false
 
 [appearance.scrollbar]
