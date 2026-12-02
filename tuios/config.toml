@@ -269,20 +269,15 @@ style = "track"
 [agents]
 enabled = true
 
-[appearance.sidebar.left]
-enabled = true
-
 [appearance.sidebar]
-enabled = false
+enabled = true
+position = "left"
 width = 24
 header_case = "lowercase"
 row_style = "pill"
 header_style = "auto"
 density = "normal"
 folder_click = "navigate"
-
-[appearance.sidebar.right]
-enabled = false
 
 [spotlight]
 enabled = false
