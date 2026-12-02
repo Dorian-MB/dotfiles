@@ -15,6 +15,9 @@ herdr/herdr.sock.agent
 herdr/sessions/
 herdr/session-snapshots/
 
+# backup
+*.bak
+
 # yasb runtime state
 windows/yasb/yasb.log
 

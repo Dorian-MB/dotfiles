@@ -19,7 +19,7 @@ Préfixe : **`Ctrl+w`**, puis la touche.
 | `a` / `Shift+a` | agent suivant / précédent |
 | `Shift+t` | nouvel espace |
 | `Shift+n` / `Shift+p` | espace suivant / précédent |
-| `Shift+1`…`9` | aller à l'espace N |
+| `Ctrl+1`…`9` | aller à l'espace N |
 | `(` | mode copie |
 
 `Ctrl+w` est aussi le préfixe des fenêtres dans nvim. C'est voulu : dans un pane herdr, nvim reçoit `Ctrl+w` après le préfixe.
