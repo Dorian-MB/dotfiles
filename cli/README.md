@@ -31,7 +31,7 @@ SSH (config, VPN, clés) : [`ssh.md`](ssh.md).
 | btop | moniteur système |
 | taproom | UI Homebrew |
 | glow | rendu Markdown |
-| csvlens | visionneuse CSV interactive |
+| qsv/csvlens | visionneuse CSV interactive |
 | fastfetch | infos système |
 | cmatrix | Matrix dans le terminal |
 | claude | Claude Code |
