@@ -149,7 +149,7 @@ next_workspace = ["n"]
 prev_workspace = ["p"]
 # Espaces (sessions tuios)
 new_session = ["T"]
-next_session = []
+next_session = ["N"]
 prev_session = ["P"]
 # Agents
 next_agent = ["a"]

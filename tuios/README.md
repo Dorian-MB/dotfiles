@@ -45,6 +45,45 @@ En mode fenêtre, `1`…`9` vont au workspace N ; `select_window_N` (fenêtre N)
 `Ctrl+w` est aussi le préfixe des fenêtres dans nvim et « effacer le mot » dans zsh, comme dans herdr : c'est voulu.
 `tuios keybinds doctor` vérifie qu'aucune touche ne fait deux choses.
 
+### Autres raccourcis utiles (préfixe `Ctrl+w`)
+
+Défauts de tuios gardés tels quels.
+
+| Touche | Action |
+|---|---|
+| `\|` ou `\` / `-` | split vertical / horizontal |
+| `z` | zoom plein écran du pane (bascule) |
+| `=` | égaliser les splits |
+| `R` | pivoter le split |
+| `x` / `r` | fermer / renommer le pane |
+| `L` puis `Entrée` | échanger le pane avec le master |
+| `L` puis `5`…`9` | largeur à 50…90 % (`Shift+5`…`9` : hauteur) |
+| `G` | picker : agent, session, workspace ou pane |
+| `/` | chercher un pane dans toutes les sessions |
+| `Q` | numéroter les panes et sauter à l'un par son label |
+| `S` / `W` | choisir une session / un workspace |
+| `o` / `O` | ce qui attend depuis le plus longtemps / dernier tour fini pas vu |
+| `g` | terminal scratch (flottant) |
+| `F` | hints : labels sur le texte du pane pour le copier |
+| **`E`** | ouvrir le scrollback dans l'éditeur |
+| `.` | choisir un fichier/dossier et taper son chemin au curseur |
+| `V` | coller l'image du presse-papiers comme chemin de fichier |
+| `]` / `#` | coller le dernier buffer / choisir un buffer |
+| `f` | chercher des fichiers sous le dossier du pane |
+| **`U`** | session dans un worktree du dépôt du pane |
+| `I` | note sur la session (à quoi elle sert, la suite) |
+| `+` | nouvelle carte de tâche |
+| `d` | détacher (`q` tue la session en mode daemon) |
+| `m` puis `f` | minimiser les autres fenêtres, ou les restaurer |
+| `w` puis `!`…`(` | envoyer le pane au workspace 1…9 |
+| `Entrée` | nest : tout est envoyé au pane, préfixe compris (tuios ou nvim imbriqué) |
+
+Sans préfixe : `Shift+↑` / `Shift+PgUp` remontent dans le scrollback sans mode copie.
+
+Dans l'Inbox : `a` / `A` / `X` approuver / toujours / rejeter, `R` rejeter avec raison,
+`Espace` lire le prompt et répondre sur place, `z` snooze, `u` annuler.
+Dans la sidebar (fichiers) : `Espace` aperçu, `I` coller le chemin dans le pane, `Shift+Entrée` éditer dans un pane.
+
 ## Messages entre agents
 
 Un agent lancé avec `tuios start-agent` (par exemple par `/handoff`) a pour parent le pane qui l'a lancé.
