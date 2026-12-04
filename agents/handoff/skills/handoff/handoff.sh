@@ -33,6 +33,11 @@ if [ "${TUIOS_ENV:-}" = 1 ] && command -v tuios >/dev/null; then
   ws=$(for i in 1 2 3 4 5 6 7 8 9; do grep -qx "$i" <<<"$used" || { echo "$i"; break; }; done)
   [ -n "$ws" ] || { echo "handoff: aucun workspace tuios libre (1-9)" >&2; exit 1; }
   pane=$(tuios start-agent claude --workspace "$ws" --cwd "$PWD" --name "$slug" --prompt "$prompt" --no-wait --print-id)
+  # attendre que le workspace compte sa fenêtre, sinon un handoff lancé juste après le reprendrait
+  for _ in $(seq 30); do
+    tuios list-workspaces --json | jq -e --argjson ws "$ws" '.workspaces[] | select(.workspace == $ws and .window_count > 0)' >/dev/null && break
+    sleep 0.1
+  done
   tuios set-workspace-name "$ws" "$slug" >/dev/null || true
   tuios select-workspace "$ws" >/dev/null
   echo "handoff: workspace $ws '$slug' ouvert (pane $pane)"
@@ -43,6 +48,9 @@ elif [ "${HERDR_ENV:-}" = 1 ] && command -v herdr >/dev/null; then
   herdr pane run "$pane" "$(printf '%q ' claude "$prompt")" >/dev/null
   echo "handoff: onglet '$slug' ouvert (pane $pane)"
 else
-  claude --bg "$prompt"
-  echo "handoff: session en arrière-plan. Rejoindre : claude attach <id ci-dessus>"
+  # --session-id est ignoré avec --bg : on relit le vrai sessionId dans `claude agents --json`
+  id=$(claude --bg "$prompt" | awk '/backgrounded/ {print $NF}')
+  [ -n "$id" ] || { echo "handoff: claude --bg a échoué" >&2; exit 1; }
+  sid=$(claude agents --json | jq -r --arg id "$id" '.[] | select(.id == $id) | .sessionId')
+  echo "handoff: '$slug' en arrière-plan → claude --resume ${sid:-$id}"
 fi
