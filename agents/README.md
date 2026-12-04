@@ -45,7 +45,7 @@ Demander « fais-moi un skin… » à Claude utilise la skill `skin-designer`.
 Patch catppuccin sans bandes opaques : [`skins/`](skins), à réappliquer après chaque mise à jour du plugin.
 
 ## pane-glass — `pane-glass@dotfiles` (mod perso, `agents/pane-glass`)
-Mod : chaque panneau de plugin (`/skin`, `/replay`…) s'ouvre avec un fond transparent, pour garder l'opacité/le flou du terminal. Rien à configurer.
+Mod : chaque panneau de plugin (`/skin`…) s'ouvre avec un fond transparent, pour garder l'opacité/le flou du terminal. Rien à configurer.
 
 ## session-band — `session-band@claude-kit`
 Mod : une bande au-dessus du prompt avec n° de tour, tok/s, coût du tour et de la session, compte à rebours du cache (1 h) et remplissage du contexte. Cadre orange à 20 min de l'expiration du cache, rouge à 10 ; notification à 10 et 5 min.
@@ -61,12 +61,6 @@ Mod : garde le cache de prompt (1 h) chaud pendant les pauses, et demande confir
 - `/keepwarm always [24h]` : fenêtre minimale glissante sur chaque tour
 - `/cache-tax` : estimation du cache, fenêtre active, coûts à froid de la session
 - Au retour à froid (contexte ≥ 50k tokens) : **Send anyway** ou **Don't send**
-
-## replay-theater — `replay-theater@claude-code-playground-mods`
-Mod exemple d'Anthropic : après un tour, rejoue une par une les modifications de fichiers faites par Claude (Edit/Write), avec leur diff. Ne fait qu'observer, ne bloque rien.
-
-- Après un tour avec modifications : `r` ou le bouton **Replay** au-dessus du prompt, ou `/replay`
-- Panneau : boutons Prev / Next / Close
 
 ## agent-skills — `agent-skills@addy-agent-skills`
 Collection de skills d'Addy Osmani ([addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)).

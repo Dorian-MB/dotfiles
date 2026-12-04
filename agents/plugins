@@ -17,7 +17,7 @@ for d in ~/.claude/plugins/cache/hellosverre-mods/skins/*/; do (cd "$d" && git a
 # keys for plugin panes (alt+o focus pane, alt+i back, alt+x close; alt+h/l taken by AeroSpace)
 ln -sf ~/dotfiles/agents/keybindings.json ~/.claude/keybindings.json
 
-## pane-glass (own mod, agents/pane-glass): every plugin pane (/skin, /replay...) opens transparent
+## pane-glass (own mod, agents/pane-glass): every plugin pane (/skin...) opens transparent
 claude plugin marketplace add ~/dotfiles/agents
 claude plugin install pane-glass@dotfiles
 
@@ -44,9 +44,8 @@ claude plugin marketplace add karanb192/claude-code-mods
 claude plugin install cache-tax@claude-code-mods
 
 
-# Anthropic's sample (marketplace lives in a subfolder, so clone then add the path), NOT isntalled
+# Anthropic's sample (marketplace lives in a subfolder, so clone then add the path), nothing installed
 # git clone --depth 1 https://github.com/anthropics/claude-code-playground ~/.claude/claude-code-playground
 # claude plugin marketplace add ~/.claude/claude-code-playground/claude-code/mods
-# claude plugin install replay-theater@claude-code-playground-mods --scope user
 # blast-radius uninstalled: it holds risky commands in a pane with no notification, easy to miss.
 # claude plugin install blast-radius@claude-code-playground-mods --scope user

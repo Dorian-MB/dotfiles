@@ -1,6 +1,6 @@
 # pane-glass
 
-Mod Claude Code maison : chaque pane de plugin (`/skin`, `/replay`…) s'ouvre avec un fond **transparent**, ce qui laisse voir l'opacité et le flou du terminal.
+Mod Claude Code maison : chaque pane de plugin (`/skin`…) s'ouvre avec un fond **transparent**, ce qui laisse voir l'opacité et le flou du terminal.
 
 | Fichier | Rôle |
 |---|---|
