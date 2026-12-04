@@ -14,13 +14,10 @@ graphify install
 # Re-run after each plugin update (it overwrites the cache), then restart claude + `/skin catppuccin`.
 for d in ~/.claude/plugins/cache/hellosverre-mods/skins/*/; do (cd "$d" && git apply ~/dotfiles/agents/skins/transparent.patch); done
 
-# File tree explorer (what claude edit) 
-/plugin marketplace add data-goblin/claude-code-filetree
-/plugin install filetree@claude-code-filetree
-# keys (alt+o tree, alt+i back, alt+x close; alt+h/l taken by AeroSpace). Don't run /filetree keys, it rewrites them.
+# keys for plugin panes (alt+o focus pane, alt+i back, alt+x close; alt+h/l taken by AeroSpace)
 ln -sf ~/dotfiles/agents/keybindings.json ~/.claude/keybindings.json
 
-## pane-glass (own mod, agents/pane-glass): every plugin pane (/skin, /filetree, /replay...) opens transparent
+## pane-glass (own mod, agents/pane-glass): every plugin pane (/skin, /replay...) opens transparent
 claude plugin marketplace add ~/dotfiles/agents
 claude plugin install pane-glass@dotfiles
 

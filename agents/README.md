@@ -3,7 +3,7 @@
 | Chemin | Contenu |
 |---|---|
 | [`plugins`](plugins) | Commandes d'installation de tout ce qui suit |
-| [`keybindings.json`](keybindings.json) | Raccourcis (lié dans `~/.claude/`), voir filetree |
+| [`keybindings.json`](keybindings.json) | Raccourcis des panneaux de plugin (lié dans `~/.claude/`) : `alt+o` focus, `alt+i` retour, `alt+x` fermer |
 | [`.claude-plugin/`](.claude-plugin) | Marketplace locale `dotfiles` (sert à installer pane-glass) |
 | [`pane-glass/`](pane-glass) | Mod perso : panneaux transparents |
 | [`skins/`](skins) | Patch `transparent.patch` pour le thème catppuccin du mod skins |
@@ -45,7 +45,7 @@ Demander « fais-moi un skin… » à Claude utilise la skill `skin-designer`.
 Patch catppuccin sans bandes opaques : [`skins/`](skins), à réappliquer après chaque mise à jour du plugin.
 
 ## pane-glass — `pane-glass@dotfiles` (mod perso, `agents/pane-glass`)
-Mod : chaque panneau de plugin (`/skin`, `/filetree`, `/replay`…) s'ouvre avec un fond transparent, pour garder l'opacité/le flou du terminal. Rien à configurer.
+Mod : chaque panneau de plugin (`/skin`, `/replay`…) s'ouvre avec un fond transparent, pour garder l'opacité/le flou du terminal. Rien à configurer.
 
 ## session-band — `session-band@claude-kit`
 Mod : une bande au-dessus du prompt avec n° de tour, tok/s, coût du tour et de la session, compte à rebours du cache (1 h) et remplissage du contexte. Cadre orange à 20 min de l'expiration du cache, rouge à 10 ; notification à 10 et 5 min.
@@ -53,13 +53,6 @@ Mod : une bande au-dessus du prompt avec n° de tour, tok/s, coût du tour et de
 - `/session_data` : afficher/masquer la bande
 - `/session_data demo <minutes>` : simuler le temps de cache restant
 - Notification macOS avec titre : construire une fois `notifier/build.sh` dans le dossier du plugin (sinon notification Claude Code basique)
-
-## filetree — `filetree@claude-code-filetree`
-Mod : arbre de fichiers façon IDE dans un panneau, avec statut git, et animation sur les fichiers que Claude lit/modifie.
-
-- `/filetree` : afficher/masquer · `/filetree open` : ouvrir/ramener devant · `/filetree <chemin>` : épingler un dossier
-- Touches (`agents/keybindings.json`, lié dans `~/.claude/`) : `alt+o` va dans l'arbre, `alt+i` (ou Échap) revient au prompt, `alt+x` ferme l'arbre (rouvrir : `/filetree`). alt+h/l pris par AeroSpace ; ne pas relancer `/filetree keys`.
-- Dans l'arbre : touches nvim, `z` saut de dossier (façon zoxide), `s`/`i` recherche par nom, `q` recherche dans le contenu, `d` diff
 
 ## cache-tax — `cache-tax@claude-code-mods`
 Mod : garde le cache de prompt (1 h) chaud pendant les pauses, et demande confirmation avant un envoi « à froid » en affichant le coût estimé de réécriture. Les pings consomment des tokens.
