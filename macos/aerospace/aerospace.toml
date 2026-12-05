@@ -57,7 +57,7 @@ automatically-unhide-macos-hidden-apps = true
 # sketchybar/helpers/workspaces.sh reads this exact line (keep it on one line)
 # to build the bar's workspace items. Keep it in sync with the `workspace X`
 # bindings below: a bound workspace missing here gets no bar item.
-persistent-workspaces = ["1", "2", "3", "4", "A", "C", "E", "Q", "S", "Z"]
+persistent-workspaces = ["1", "2", "3", "4", "A", "C", "E", "Q", "S", "Z", "M"]
 
 # A callback that runs every time binding mode changes
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -178,6 +178,7 @@ run = 'layout floating'
     # alt-g = 'workspace G'
     # alt-i = 'workspace I'
     alt-semicolon = 'exec-and-forget /Users/dorian/.config/aerospace/stash.sh push' # hide window in M (AZERTY m)
+    alt-ctrl-semicolon = 'workspace M'
     # alt-n = 'workspace N'
     # alt-o = 'workspace O'
     # alt-p = 'workspace P'
