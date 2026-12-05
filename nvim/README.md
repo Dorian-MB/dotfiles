@@ -194,7 +194,7 @@ curseur n'est pas dedans : `ci(` sur le `p` de `print("aaa")` donne `print()`.
 ### Commandes `[` / `]`
 | Mode | Touche | Action |
 |------|--------|--------|
-| n | `[c` / `]c` | cellule notebook precedente / suivante (jupynb, buffers `.ipynb`, remplace le `[c` diff natif) |
+| n | `[c` / `]c` | changement git (hunk gitsigns) precedent / suivant ; en mode diff : `[c` natif ; dans les `.ipynb` : cellule precedente / suivante (jupynb) |
 | n | `[d` / `]d` | diagnostic LSP precedent / suivant (natif nvim) |
 | n | `[q` / `]q` | entree quickfix precedente / suivante, ex : apres `<C-q>` dans telescope (natif nvim) |
 | n | `[b` / `]b` | buffer precedent / suivant (natif nvim, comme `<S-Tab>` / `<Tab>`) |

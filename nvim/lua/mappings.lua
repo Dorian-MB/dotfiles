@@ -84,6 +84,9 @@ map("n", "<leader>fr", "<cmd>Telescope resume<CR>", { desc = "telescope resume" 
 map("n", "<leader>fd", "<cmd>Telescope diagnostics<CR>", { desc = "telescope diagnostics" })
 map("n", "<leader>fB", "<cmd>Telescope builtin<CR>", { desc = "telescope builtin" })
 map("n", "<leader>gb", "<cmd>Telescope git_branches<CR>", { desc = "git telescope branches" })
+-- en mode diff, garde le ]c / [c natif ; dans les .ipynb, le mapping local de jupynb prend le dessus
+map("n", "]c", function() if vim.wo.diff then vim.cmd.normal { "]c", bang = true } else require("gitsigns").nav_hunk "next" end end, { desc = "Next git hunk" })
+map("n", "[c", function() if vim.wo.diff then vim.cmd.normal { "[c", bang = true } else require("gitsigns").nav_hunk "prev" end end, { desc = "Prev git hunk" })
 map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "telescope document symbole" })
 map("n", "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", { desc = "telescope document symbole" })
 
