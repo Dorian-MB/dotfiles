@@ -186,7 +186,24 @@ Exemples avec le curseur sur `|`, resultat apres `d` :
 | `<C-v>` puis `$A` **+** | ajouter a la fin de lignes de longueurs differentes |
 | `y` `d` `c` `>` `<` `=` `u` `U` | operateurs appliques a la selection |
 | `p` / `P` **+** | remplacer la selection, en copiant / sans copier le texte remplace |
-| `:` **+** | commande sur la selection (`:'<,'>s/a/b/g`, `:'<,'>norm A;`) |
+| `:` **+** | commande sur la selection (`:'<,'>s/a/b/g`, `:'<,'>norm! A;`) |
+| `:norm! <touches>` **+** | rejouer des touches normales sur chaque ligne, quand `<C-v>` ne peut pas (colonnes differentes) : `:'<,'>norm! 2f"a.methode` change `array["aze"]` en `array["aze".methode]`. Le `!` ignore les mappings et plugins (sans lui, la completion peut casser le resultat) |
+
+## Mode insert **+**
+Touches utilisables sans quitter l'insert.
+| Touche | Action |
+|--------|--------|
+| `<C-o>` | executer **une** commande normale puis revenir en insert (`<C-o>zz`, `<C-o>dd`, `<C-o>$`, `<C-o>:w<CR>`) |
+| `<C-r><r>` | coller le registre `r` (`<C-r>"` le dernier copie, `<C-r>+` le presse-papier) |
+| `<C-r>=` | inserer le resultat d'une expression (`<C-r>=128*3<CR>`) |
+| `<C-w>` / `<C-u>` | supprimer le mot precedent / jusqu'au debut de la ligne |
+| `<C-h>` | supprimer le caractere precedent (= backspace) |
+| `<C-t>` / `<C-d>` | indenter / desindenter la ligne |
+| `<C-a>` | reinserer le dernier texte tape en insert |
+| `<C-n>` / `<C-p>` | completion par les mots du buffer (suivant / precedent) |
+| `<C-x><C-f>` / `<C-x><C-l>` | completer un chemin de fichier / une ligne entiere |
+| `<C-v><touche>` | inserer la touche telle quelle (`<C-v><Tab>` = vraie tabulation) |
+| `<C-k><a><b>` | inserer un digraphe (`<C-k>e'` = `é`, `:digraphs` pour la liste) |
 
 ## Commandes `[` / `]` **+**
 `[` = precedent, `]` = suivant. Les majuscules vont au premier / dernier.
