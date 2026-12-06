@@ -118,6 +118,26 @@ le prochain `p` collera ce texte (pareil apres un `dd`).
 | `"_d` | supprimer sans toucher aux registres |
 | `<C-r><r>` | (en insert / ligne de commande) coller le registre `r` |
 | `:reg` | lister les registres |
+| `"Ay` | ajouter au registre `a` au lieu de l'ecraser (majuscule) |
+
+Ce que contient chaque registre :
+
+| Registre | Contenu |
+|----------|---------|
+| `""` | dernier texte copie **ou** supprime (ce que colle `p`) |
+| `"0` | dernier **yank** seulement (un `d` ne le touche pas) |
+| `"1` | derniere suppression d'une ligne ou plus (`dd`, `dj`, `d}`...) |
+| `"2`...`"9` | suppressions plus anciennes : chaque nouvelle decale `"1`->`"2`->`"3`... |
+| `"-` | derniere petite suppression dans une ligne (`dw`, `x`, `diw`) |
+
+Les yanks ne vont **jamais** dans `"1` : un nouveau yank ecrase `"0` et le
+precedent est perdu. Pour en garder plusieurs : `"ayiw`, `"byiw` puis `"ap`, `"bp`.
+
+```
+yiw (foo)   ->  "" = foo    "0 = foo   "1 = (inchange)
+yiw (bar)   ->  "" = bar    "0 = bar   foo est perdu
+dd  (ligne) ->  "" = ligne  "0 = bar   "1 = ligne
+```
 
 ### Annuler
 | Touche | Action |
