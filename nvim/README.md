@@ -213,8 +213,7 @@ Liste complete des `[` / `]` natifs : [vim.md](vim.md).
 ### Buffers, fenetres, onglets
 | Mode | Touche | Action |
 |------|--------|--------|
-| n, i | `<C-Tab>` | revenir au fichier precedent (`:e #`) |
-| n | `<leader>T` | revenir au fichier precedent (`:e #`) |
+| n, i | `<C-Tab>` | revenir au fichier precedent (`<C-^>`) |
 | n | `<Tab>` / `<S-Tab>` | buffer suivant / precedent *(NvChad)* |
 | n | `<leader>b` | nouveau buffer *(NvChad)* |
 | n | `<leader>x` | fermer le buffer *(NvChad)* |
