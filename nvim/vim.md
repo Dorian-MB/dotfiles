@@ -48,6 +48,15 @@ Les ajouts par rapport a `vim.txt` sont marques **+**.
 | `zz` | centrer la ligne a l'ecran |
 | `zt` ou `z<CR>` | ligne en haut de l'ecran |
 | `zb` **+** | ligne en bas de l'ecran |
+| `z.` / `z-` **+** | comme `zz` / `zb`, curseur sur le premier caractere non blanc |
+
+Defilement horizontal **+** (seulement avec `:set nowrap`, lignes longues) :
+
+| Touche | Action |
+|--------|--------|
+| `zs` / `ze` | colonne du curseur au bord gauche / droit de l'ecran |
+| `zh` / `zl` | deplacer la vue d'une colonne vers la gauche / droite (`10zl`) |
+| `zH` / `zL` | deplacer la vue d'une demi-largeur d'ecran vers la gauche / droite |
 
 ## Recherche
 | Touche | Action |
