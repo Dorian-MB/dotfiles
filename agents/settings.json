@@ -1,0 +1,22 @@
+{
+
+  "sandbox": {
+      "enabled": true,
+      "autoAllowBashIfSandboxed": true,
+      "allowUnsandboxedCommands":true 
+      },
+
+  "model": "opus",
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.zshrc_secret)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(~/.claude/settings.json)"
+    ]
+  },
+
+}
+
+
