@@ -3,7 +3,11 @@
   "sandbox": {
       "enabled": true,
       "autoAllowBashIfSandboxed": true,
-      "allowUnsandboxedCommands":true 
+      "allowUnsandboxedCommands":true,
+      "filesystem": {
+          "allowWrite": ["/home/dorianmariani/.cache/uv"]
+    }
+  }
       },
 
   "model": "opus",
