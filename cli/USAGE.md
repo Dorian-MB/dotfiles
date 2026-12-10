@@ -33,6 +33,7 @@ rg -i todo                   # insensible à la casse (-S : casse "intelligente"
 rg -w log                    # mot entier
 rg -F 'a.b(c)'               # texte littéral, pas de regex
 rg -t py import              # par type de fichier (rg --type-list)
+rg -T py import              # exclure par type de fichier 
 rg -g '*.lua' -g '!lazy-lock*' require   # filtrer par glob, ! = exclure
 rg -l TODO                   # seulement les noms de fichiers
 rg -c TODO                   # nombre de correspondances par fichier

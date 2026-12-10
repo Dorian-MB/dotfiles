@@ -1,15 +1,13 @@
 {
-
   "sandbox": {
-      "enabled": true,
-      "autoAllowBashIfSandboxed": true,
-      "allowUnsandboxedCommands":true,
-      "filesystem": {
-          "allowWrite": ["/home/dorianmariani/.cache/uv"]
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": true,
+    "excludedCommands": ["tuios"],
+    "filesystem": {
+      "allowWrite": ["/home/dorianmariani/.cache/uv"]
     }
-  }
-      },
-
+  },
   "model": "opus",
   "permissions": {
     "deny": [
@@ -19,8 +17,5 @@
       "Read(**/.env.*)",
       "Edit(~/.claude/settings.json)"
     ]
-  },
-
+  }
 }
-
-
