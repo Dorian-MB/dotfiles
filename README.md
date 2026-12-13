@@ -39,7 +39,7 @@ brew install nikitabobko/tap/aerospace FelixKratz/formulae/sketchybar FelixKratz
 brew services start borders
 ```
 
-The nvim config needs **Neovim >= 0.12** and the `tree-sitter` CLI, otherwise
+The nvim config needs **Neovim >= 0.13** and the `tree-sitter` CLI, otherwise
 there is no syntax highlighting. On Linux / WSL (no Homebrew), see
 [`nvim/README.md`](nvim/README.md) for the install commands and troubleshooting.
 

@@ -277,6 +277,8 @@ dockbar_position = "top"
 dock_compact = true
 kitty_placeholders = "on"
 glyphs = "heavy"
+# alt+clic va a nvim (multi-curseur) : ctrl+drag avale ctrl+clic et ne se desactive pas
+alt_drag = false
 overlay_border_color = "#10879f"
 window_title_position = "top"
 window_title_align = "auto"

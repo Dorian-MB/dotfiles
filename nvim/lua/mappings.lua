@@ -62,14 +62,27 @@ map("n", "<leader>G", "<cmd>tabnew<cr>")
 
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
+--  See `:help vim.hl.hl_op()` (replaces vim.hl.on_yank(), deprecated in 0.13)
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
     callback = function()
-        vim.hl.on_yank()
+        vim.hl.hl_op()
     end,
 })
+
+-- NvChad maps <C-l> to "window right", which hides the 0.13 multicursor clear (CTRL-L):
+-- clear the cursors when there are some, otherwise keep the window move
+local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+map("n", "<C-l>", function()
+    if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+        vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+    else
+        vim.cmd.wincmd "l"
+    end
+end, { desc = "Clear multicursors, else switch window right" })
+-- tuios swallows ctrl+click (ctrl+drag moves a pane, not configurable): alt+click toggles a cursor
+map("n", "<A-LeftMouse>", "<C-LeftMouse>", { desc = "Toggle a multicursor at the click" })
 
 map({ "i", "n", "t" }, "<A-i>", function()
     require("nvchad.term").toggle { pos = "float", id = "floatTerm" }

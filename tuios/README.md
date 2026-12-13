@@ -45,6 +45,9 @@ En mode fenêtre, `1`…`9` vont au workspace N ; `select_window_N` (fenêtre N)
 `Ctrl+w` est aussi le préfixe des fenêtres dans nvim et « effacer le mot » dans zsh, comme dans herdr : c'est voulu.
 `tuios keybinds doctor` vérifie qu'aucune touche ne fait deux choses.
 
+`alt_drag = false` : `Alt+clic` va au programme (multi-curseur nvim). tuios garde `Ctrl+clic` pour `ctrl+drag`
+(déplacer un pane), qu'on ne peut pas désactiver. On déplace donc les panes par la barre de titre ou avec `ctrl+drag`.
+
 ### Autres raccourcis utiles (préfixe `Ctrl+w`)
 
 Défauts de tuios gardés tels quels.

@@ -224,6 +224,7 @@ Touches utilisables sans quitter l'insert.
 | `[s` / `]s` | faute d'orthographe precedente / suivante (`:set spell`, `z=` corriger) |
 | `[c` / `]c` | modification precedente / suivante en mode diff (`nvim -d a b`) |
 | `['` / `]'` | ligne de marque precedente / suivante |
+| `[C` / `]C` | multi-curseur precedent / suivant (nvim 0.13) |
 
 Les touches `d` `q` `l` `b` `a` `<Space>` et `[D` `]D` sont des defauts de nvim 0.10+ / 0.11.
 
@@ -267,6 +268,31 @@ Les touches `d` `q` `l` `b` `a` `<Space>` et `[D` `]D` sont des defauts de nvim 
 
 Exemple, echanger `foo` <-> `bar` : `qa` `_R` `bar` `<Esc>` `j` `q` puis `3@a`.
 
+Depuis nvim 0.13, `Q` ne rejoue plus la derniere macro : il pose un multi-curseur.
+Utiliser `@@`.
+
+## Multi-curseurs **+** (nvim 0.13)
+Les commandes normales, l'insert, les mappings et les macros (`@x`) sont rejoues
+a chaque curseur. `u` annule tout d'un coup, chaque curseur a ses propres registres.
+
+| Touche | Action |
+|--------|--------|
+| `Q` | poser / retirer un curseur a la position actuelle (`1Q` ajoute, `2Q` retire) |
+| `Q` (visual) | un curseur par ligne selectionnee, a la colonne du curseur |
+| `zq<motion>` | un curseur a chaque `motion` jusqu'a la fin du fichier : `zqw` chaque mot, `zq*` chaque occurrence du mot |
+| `zq<motion>` (visual) | idem, limite a la selection : `vipzqw` chaque mot du paragraphe |
+| `<C-LeftMouse>` / `<A-LeftMouse>` | poser / retirer un curseur au clic. Dans tuios, `Ctrl+clic` est avale (ctrl+drag) : utiliser `Alt+clic` (mapping perso) |
+| `q=` | mode follow : les deplacements (`w`, `fx`, `*`...) sont rejoues a chaque curseur |
+| `]C` / `[C` | curseur suivant / precedent (`]CQ` retire les curseurs un par un) |
+| `<C-l>` | effacer les curseurs |
+| `gQ` | restaurer les derniers curseurs |
+| `g<C-a>` | inserer `1 2 3...` a chaque curseur |
+
+Exemples :
+- `zq*` puis `ciw` `nouveau` `<Esc>` : renommer toutes les occurrences du mot.
+- `:g/motif/normal! nQ` : un curseur sur chaque ligne qui matche.
+- `:cdo normal! Q` : un curseur sur chaque entree de la quickfix.
+
 ## Ligne de commande
 
 ### Fichiers et fenetres
@@ -284,6 +310,9 @@ Exemple, echanger `foo` <-> `bar` : `qa` `_R` `bar` `<Esc>` `j` `q` puis `3@a`.
 | `:ls` / `:b <n>` **+** | lister les buffers / aller au buffer `n` |
 | `:bn` / `:bp` / `:bd` **+** | buffer suivant / precedent / fermer |
 | `:ter` | ouvrir un terminal |
+| `ZZ` **+** | ecrire si modifie et fermer la fenetre (= `:x`) |
+| `ZQ` **+** | fermer sans sauver (= `:q!`) |
+| `ZR` / `:restart` **+** | redemarrer nvim en gardant la session (nvim 0.13) |
 
 ### Options
 | Commande | Action |

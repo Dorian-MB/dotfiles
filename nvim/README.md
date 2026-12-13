@@ -12,8 +12,8 @@ This is a personal nvim config.
 
 [ Install here ](https://github.com/neovim/neovim/blob/master/INSTALL.md)
 
-**Neovim 0.12 or later is required** (the `main` branch of nvim-treesitter does
-not work on 0.11). Check with `nvim --version` : distro packages are often too
+**Neovim 0.13 or later is required** (the config uses 0.13 APIs such as
+`vim.hl.hl_op()`, and the `main` branch of nvim-treesitter does not work on 0.11). Check with `nvim --version` : distro packages are often too
 old.
 
 Exemple on Mac os :
@@ -33,7 +33,7 @@ ln -sfn ~/.local/opt/nvim-linux-x86_64/bin/nvim ~/.local/bin/nvim
 ### Dependencies
 ```
 External dependencies
-├── Neovim >= 0.12                  (nvim-treesitter branche main)
+├── Neovim >= 0.13                  (APIs 0.13, nvim-treesitter branche main)
 ├── git                             (lazy.nvim)
 ├── ripgrep                         (telescope live grep / grep string)
 ├── fd                              (telescope find files, optionnel : rg sinon)
@@ -114,7 +114,7 @@ at startup. To highlight a new language, add it to both lists in that file
 The regex `syntax` plugin is disabled in `lua/configs/lazy.lua`, so highlighting
 relies only on treesitter : a missing parser means no colors at all.
 
-1. `nvim --version` : must be 0.12 or later.
+1. `nvim --version` : must be 0.13 or later.
 2. `which tree-sitter` and `which gcc` : both must exist (Linux paths on WSL).
 3. `ls ~/.local/share/nvim/site/parser/` : must contain `<lang>.so`. If it is
    empty, run `:TSUpdate` and read the error with `:messages`.
@@ -218,7 +218,8 @@ Liste complete des `[` / `]` natifs : [vim.md](vim.md).
 | n | `<leader>b` | nouveau buffer *(NvChad)* |
 | n | `<leader>x` | fermer le buffer *(NvChad)* |
 | n | `<leader>G` | nouvel onglet (`:tabnew`) |
-| n | `<C-h>` `<C-j>` `<C-k>` `<C-l>` | changer de fenetre *(NvChad)* |
+| n | `<C-h>` `<C-j>` `<C-k>` `<C-l>` | changer de fenetre *(NvChad)*. `<C-l>` efface d'abord les multi-curseurs s'il y en a (nvim 0.13) |
+| n | `<A-LeftMouse>` | poser / retirer un multi-curseur au clic (= `<C-LeftMouse>`, que tuios avale) |
 | n | `<C-n>` / `<leader>e` | nvim-tree toggle / focus *(NvChad)* |
 
 ### Harpoon
