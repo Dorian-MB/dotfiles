@@ -30,7 +30,7 @@ SSH (config, VPN, clés) : [`ssh.md`](ssh.md).
 | lazygit | UI git |
 | btop | moniteur système |
 | taproom | UI Homebrew |
-| leaf | visionneuse Markdown (TUI, `--watch`, diff git) |
+| leaf | visionneuse Markdown (TUI, `--watch`, diff git), config dans [`leaf/`](../leaf) |
 | qsv/csvlens | visionneuse CSV interactive |
 | fastfetch | infos système |
 | cmatrix | Matrix dans le terminal |

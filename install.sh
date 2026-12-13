@@ -23,6 +23,7 @@ ENTRIES=(
   "link nvim                     $HOME/.config/nvim"
   "link herdr                    $HOME/.config/herdr"
   "link tuios                    $HOME/.config/tuios"
+  "link leaf                     $HOME/.config/leaf"
   "link starship/starship.toml   $HOME/.config/starship.toml"
   "link zsh/.zshrc               $HOME/.zshrc"
   "link zsh/.zshrc_alias         $HOME/.zshrc_alias"

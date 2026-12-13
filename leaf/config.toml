@@ -1,0 +1,2 @@
+# leaf (brew install leaf-markdown-viewer). Defaults documentés : `leaf --config reset` sur une copie.
+theme = "macchiato"   # leaf/themes/macchiato.toml

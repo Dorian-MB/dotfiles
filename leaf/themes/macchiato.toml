@@ -1,0 +1,8 @@
+# ocean, avec le fond de Catppuccin Macchiato (thème Ghostty) en plein : lisible, même teinte que le terminal.
+# Pour revenir à la transparence de Ghostty : remplacer "#24273a" par "reset".
+base = "ocean"
+
+[ui]
+content_bg = "#24273a"
+toc_bg = "#24273a"
+status_bg = "#24273a"

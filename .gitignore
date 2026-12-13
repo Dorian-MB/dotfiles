@@ -30,3 +30,7 @@ graphify-out/manifest.json
 .claude/
 
 __pycache__/
+
+# leaf runtime state
+leaf/history.toml
+leaf/leaf-debug.log

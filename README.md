@@ -11,6 +11,7 @@ Every folder has its own `README.md`: what the tool is, where it is linked, and 
 | `starship/` | starship prompt | `~/.config/starship.toml` |
 | `herdr/` | herdr | `~/.config/herdr` |
 | `tuios/` | TUIOS | `~/.config/tuios` |
+| `leaf/` | leaf (Markdown viewer, Catppuccin background) | `~/.config/leaf` |
 | `macos/wezterm/` | WezTerm | `~/.config/wezterm` |
 | `macos/ghostty/` | Ghostty | `~/.config/ghostty` |
 | `macos/sketchybar/` | SketchyBar | `~/.config/sketchybar` |
@@ -51,7 +52,7 @@ Fonts: `JetBrainsMono Nerd Font` (terminals + bar) and the bundled
 `./install.sh` detects the OS and installs what fits it, or only some entries
 (`./install.sh nvim zsh`):
 
-- everywhere: `nvim`, `herdr`, `tuios`, `starship`, `zsh`, Claude keybindings (symlinks);
+- everywhere: `nvim`, `herdr`, `tuios`, `leaf`, `starship`, `zsh`, Claude keybindings (symlinks);
 - macOS: also AeroSpace, SketchyBar, WezTerm, Ghostty (symlinks);
 - WSL: also the `windows/` files, **copied** into the Windows home (Windows apps
   can't follow WSL symlinks), plus `/etc/wsl.conf` (asks for `sudo`). The Windows
@@ -69,6 +70,7 @@ ln -s ~/dotfiles/macos/wezterm     ~/.config/wezterm
 ln -s ~/dotfiles/macos/ghostty     ~/.config/ghostty
 ln -s ~/dotfiles/herdr             ~/.config/herdr
 ln -s ~/dotfiles/tuios             ~/.config/tuios
+ln -s ~/dotfiles/leaf              ~/.config/leaf
 ln -s ~/dotfiles/starship/starship.toml ~/.config/starship.toml
 
 ln -s ~/dotfiles/zsh/.zshrc       ~/.zshrc
