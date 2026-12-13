@@ -30,7 +30,7 @@ SSH (config, VPN, clés) : [`ssh.md`](ssh.md).
 | lazygit | UI git |
 | btop | moniteur système |
 | taproom | UI Homebrew |
-| glow | rendu Markdown |
+| leaf | visionneuse Markdown (TUI, `--watch`, diff git) |
 | qsv/csvlens | visionneuse CSV interactive |
 | fastfetch | infos système |
 | cmatrix | Matrix dans le terminal |
@@ -65,7 +65,7 @@ SSH (config, VPN, clés) : [`ssh.md`](ssh.md).
 
 ```bash
 brew install zsh-autosuggestions zsh-syntax-highlighting starship fzf zoxide eza bat fd ripgrep jq \
-  neovim tmux herdr lazygit btop taproom glow csvlens qsv fastfetch cmatrix \
+  neovim tmux herdr lazygit btop taproom leaf-markdown-viewer csvlens qsv fastfetch cmatrix \
   git uv node typst avivsinai/tap/jk viu ffmpeg imagemagick poppler pngpaste rustup
 uv tool install graphifyy
 cargo install tree-sitter-cli rustlings
@@ -91,7 +91,7 @@ cargo install tree-sitter-cli rustlings viu typst-cli csvlens
 ```
 
 - **neovim** : voir [`nvim/README.md`](../nvim/README.md) (la version apt est trop vieille, il faut >= 0.12).
-- **lazygit**, **glow**, **qsv** : prends le binaire dans leurs releases GitHub (`apt` ne les a que sur les Ubuntu récents).
+- **lazygit**, **qsv** : prends le binaire dans leurs releases GitHub (`apt` ne les a que sur les Ubuntu récents).
 - **eza**, **fastfetch** : seulement dans `apt` à partir d'Ubuntu 24.04 / Debian 13, sinon `cargo install eza`.
-- **herdr**, **taproom**, **jk** : pas de paquet `apt` ; installe [Homebrew sur Linux](https://docs.brew.sh/Homebrew-on-Linux) et utilise la commande macOS.
+- **herdr**, **taproom**, **jk**, **leaf** : pas de paquet `apt` ; installe [Homebrew sur Linux](https://docs.brew.sh/Homebrew-on-Linux) et utilise la commande macOS.
 - **pngpaste** : macOS uniquement (sous Linux : `xclip -selection clipboard -t image/png -o > img.png`).

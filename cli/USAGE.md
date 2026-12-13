@@ -147,3 +147,13 @@ qsv stats f.csv | qsv lens    # explorer la sortie d'une autre commande
 ```
 
 Touches : `hjkl` ou flèches pour bouger, `/` chercher, `&` filtrer les lignes, `*` filtrer les colonnes, `H` aide, `q` quitter.
+
+## leaf — lire du Markdown
+
+```bash
+leaf README.md                # ouvrir dans le TUI
+leaf -w notes.md              # recharger à chaque sauvegarde
+leaf --picker                 # choisir un fichier
+leaf --inline README.md       # rendu direct dans le terminal, sans TUI
+leaf -d                       # voir le diff git en cours
+```
