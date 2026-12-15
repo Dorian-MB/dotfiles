@@ -94,6 +94,11 @@ git rebase --skip               # abandonne le commit en conflit et continue ave
 git rebase --abort              # annule tout le rebase, la branche redevient comme avant
 git rebase --quit               # arrête le rebase mais laisse les branches telles qu'elles sont
                                 # (pour l'erreur « cannot lock ref … expected … »)
+
+# merge en conflit : même résolution (git add <fichier>), puis :
+git commit --no-edit            # conclut le merge avec le message par défaut « Merge branch … »
+                                # (= git merge --continue, sans ouvrir l'éditeur)
+git merge --abort               # annule le merge, la branche redevient comme avant
 ```
 
 Ne pas changer de branche pendant un rebase : le finir ou l'annuler d'abord.
@@ -126,6 +131,26 @@ git merge <b>                   # intègre les commits de <b> dans ta branche ac
 git rebase main                 # rejoue tes commits par-dessus le dernier main
                                 # comme si tu étais parti de là : historique linéaire
 git cherry-pick <sha>           # recopie UN commit d'une autre branche sur ta branche actuelle
+```
+
+## Faire une MR / PR
+
+```sh
+git switch main && git pull     # partir d'un main à jour
+git switch -c <b>               # crée la branche de travail et s'y place
+# ... git add / git commit ...
+git push -u origin <b>          # publie la branche, puis ouvrir la MR sur GitLab/GitHub
+                                # (le lien est affiché dans la sortie du push)
+
+# main a avancé pendant la MR → mettre la branche à jour, au choix :
+git fetch && git rebase origin/main      # historique linéaire, puis git push --force-with-lease
+git fetch && git merge origin/main       # sans réécrire l'historique, puis git push
+                                         # conflits : voir « Rebase / merge en cours »
+
+# retours de review : nouveaux commits + git push (ou fixup + rebase -i --autosquash)
+# après fusion de la MR :
+git switch main && git pull && git branch -d <b>
+                                # -d refuse si la MR a été squashée : -D dans ce cas
 ```
 
 ## Mettre de côté
