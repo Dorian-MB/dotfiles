@@ -27,5 +27,6 @@ Arguments: $ARGUMENTS
      general: no file names, commands, IPs or identifiers;
    - merge related work, drop « rien », order by importance;
    - title line: `Compte rendu du <JJ/MM>`.
+   - dont include personal work, like in my dotfiles.
 
    Output only that list, then one line saying it comes from the Claude Code conversations only.
