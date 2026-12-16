@@ -47,7 +47,7 @@ vim.g.python3_host_prog = vim.fn.expand "~/.venvs/nvim/bin/python"
 
 -- Auto fold
 vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldexpr = "v:lua.require'folds'.expr()" -- treesitter + folds manuels (zf)
 vim.opt.foldlevelstart = 99     -- tout est déplié à l'ouverture
 vim.opt.foldtext = ""           -- la ligne repliée garde sa coloration au lieu d'un "+-- 12 lines" gris
 vim.opt.fillchars:append { fold = " ", foldopen = "\239\132\135", foldclose = "\239\132\133", foldsep = "│" } -- nf-fa-angle_down / angle_right

@@ -114,3 +114,12 @@ map("n", "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", { desc = "tel
 --   <C-CR> executer la cellule, <S-CR> executer + cellule suivante,
 --   <M-CR> executer + inserer une cellule, ]c / [c cellule suivante / precedente,
 --   <leader>j + touche pour tout le reste (:Jupynb <Tab> liste les commandes)
+
+-- folds manuels par-dessus l'auto-fold treesitter (voir lua/folds.lua)
+map({ "n", "x" }, "zf", function()
+    vim.o.operatorfunc = "v:lua.require'folds'.op"
+    return "g@"
+end, { expr = true, desc = "Fold manuel" })
+map("n", "zF", function() require("folds").zF() end, { desc = "Fold manuel de [count] lignes" })
+map("n", "zd", function() require("folds").delete() end, { desc = "Supprimer le fold manuel" })
+map("n", "zE", function() require("folds").clear() end, { desc = "Supprimer tous les folds manuels" })
