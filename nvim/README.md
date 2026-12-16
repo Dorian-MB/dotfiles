@@ -156,6 +156,18 @@ relies only on treesitter : a missing parser means no colors at all.
 | x | `P` | coller sur la selection sans ecraser le presse-papier (natif nvim) |
 | x | `p` | coller sur la selection, le texte remplace va dans le presse-papier (natif) |
 
+### Replis (folds)
+Les replis sont calcules par treesitter (`foldmethod=expr`, tout deplie a l'ouverture).
+`lua/folds.lua` permet d'ajouter des replis manuels par-dessus : ils suivent les
+editions, mais disparaissent quand le buffer est ferme.
+
+| Mode | Touche | Action |
+|------|--------|--------|
+| n, x | `zf` | creer un repli manuel (`zf3j`, `zfip`, ou sur la selection) |
+| n | `zF` | creer un repli manuel de `[count]` lignes |
+| n | `zd` | supprimer le repli manuel sous le curseur (pas ceux de treesitter) |
+| n | `zE` | supprimer tous les replis manuels du buffer |
+
 ### Surround (nvim-surround)
 | Mode | Touche | Action |
 |------|--------|--------|
