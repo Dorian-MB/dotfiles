@@ -24,6 +24,9 @@ vim.opt.termguicolors = true
 -- stop scrolling 8 line before the end/top
 vim.opt.scrolloff = 8
 
+-- mouse scroll smother
+vim.opt.mousescroll = "ver:1,hor:2"
+
 -- undo default nvchad setting
 vim.g.loaded_python3_provider = 0 -- ex: necessaire pour molten.nvim
 vim.g.python3_host_prog = vim.fn.expand "~/.venvs/nvim/bin/python"
