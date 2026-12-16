@@ -1,5 +1,18 @@
 require "nvchad.autocmds"
 
+local au = vim.api.nvim_create_autocmd
+
+-- recharge le fichier s'il a changé ailleurs (après lazygit, git checkout dans un autre terminal…)
+au({ "FocusGained", "TermClose", "TermLeave" }, { command = "checktime" })
+
+-- `q` ferme les fenêtres d'aide, la quickfix, checkhealth…
+au("FileType", {
+    pattern = { "help", "qf", "checkhealth", "man", "lspinfo" },
+    callback = function(a)
+        vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = a.buf, silent = true })
+    end,
+})
+
 -- garde les folds et le curseur d'une ouverture à l'autre (pas pour les notebooks : le buffer est régénéré)
 vim.opt.viewoptions = "folds,cursor"
 local function view(cmd)

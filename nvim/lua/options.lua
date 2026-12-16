@@ -42,8 +42,7 @@ vim.opt.smoothscroll = true
 -- mouse scroll smother
 vim.opt.mousescroll = "ver:1,hor:2"
 
--- undo default nvchad setting
-vim.g.loaded_python3_provider = 0 -- ex: necessaire pour molten.nvim
+-- utilisé par jupynb pour lancer le kernel (le provider python reste désactivé par NvChad)
 vim.g.python3_host_prog = vim.fn.expand "~/.venvs/nvim/bin/python"
 
 -- Auto fold
@@ -54,5 +53,6 @@ vim.opt.foldtext = ""           -- la ligne repliée garde sa coloration au lieu
 vim.opt.fillchars:append { fold = " ", foldopen = "\239\132\135", foldclose = "\239\132\133", foldsep = "│" } -- nf-fa-angle_down / angle_right
 vim.opt.foldcolumn = "1"   -- colonne à gauche avec des flèches cliquables pour plier/déplier: "1"/"auto:X"
 
-
+-- limite l'auto-completion
+vim.opt.pumheight = 12
 
