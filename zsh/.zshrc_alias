@@ -10,8 +10,8 @@ alias lts='eza -l --icons --tree --level=2 --total-size'
 
 alias vi=nvim
 if [[ $OSTYPE == darwin* ]]; then # these paths only exist on the Mac
-  alias vi12="/opt/homebrew/bin/nvim"
-  alias vi11="/opt/nvim/bin/nvim"
+  alias vi13="/opt/homebrew/bin/nvim"
+  alias vi12="/opt/nvim-0.12/bin/nvim"
 fi
 
 alias cl=clear

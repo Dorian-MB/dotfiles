@@ -280,7 +280,7 @@ a chaque curseur. `u` annule tout d'un coup, chaque curseur a ses propres regist
 | `Q` | poser / retirer un curseur a la position actuelle (`1Q` ajoute, `2Q` retire) |
 | `Q` (visual) | un curseur par ligne selectionnee, a la colonne du curseur |
 | `zq<motion>` | un curseur a chaque `motion` jusqu'a la fin du fichier : `zqw` chaque mot, `zq*` chaque occurrence du mot |
-| `zq<motion>` (visual) | idem, limite a la selection : `vipzqw` chaque mot du paragraphe |
+| `zq<motion>` (visual) | idem, limite a la selection : `vipzqw` chaque mot du paragraphe <br>`/` pour chercher une occurrences dans le pararaphe, ex: `vipzq/.` cherche les `.` du paragraphe |
 | `<C-LeftMouse>` / `<A-LeftMouse>` | poser / retirer un curseur au clic. Dans tuios, `Ctrl+clic` est avale (ctrl+drag) : utiliser `Alt+clic` (mapping perso) |
 | `q=` | mode follow : les deplacements (`w`, `fx`, `*`...) sont rejoues a chaque curseur |
 | `]C` / `[C` | curseur suivant / precedent (`]CQ` retire les curseurs un par un) |
