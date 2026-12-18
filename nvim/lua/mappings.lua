@@ -90,6 +90,9 @@ map("n", "<leader>fd", "<cmd>Telescope diagnostics<CR>", { desc = "telescope dia
 map("n", "<leader>fb", "<cmd>Telescope live_grep grep_open_files=true<CR>", { desc = "telescope live grep (open buffers)" })
 map("n", "<leader>fB", "<cmd>Telescope buffers<CR>", { desc = "telescope find buffers" })
 map("n", "<leader>gb", "<cmd>Telescope git_branches<CR>", { desc = "git telescope branches" })
+map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "telescope document symbole" })
+map("n", "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", { desc = "telescope document symbole" })
+
 -- en mode diff, garde le ]c / [c natif ; dans les .ipynb, le mapping local de jupynb prend le dessus
 map("n", "]c", function()
     if vim.wo.diff then
@@ -105,8 +108,6 @@ map("n", "[c", function()
         require("gitsigns").nav_hunk "prev"
     end
 end, { desc = "Prev git hunk" })
-map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "telescope document symbole" })
-map("n", "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", { desc = "telescope document symbole" })
 
 -- map('n', '<leader>k', vim.lsp.buf.hover, { desc = "Afficher la description (LSP)" })
 
