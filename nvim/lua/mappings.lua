@@ -87,7 +87,8 @@ map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "telescope cur
 map("n", "<leader>fc", "<cmd>Telescope commands<CR>", { desc = "telescope commands" })
 map("n", "<leader>fr", "<cmd>Telescope resume<CR>", { desc = "telescope resume" })
 map("n", "<leader>fd", "<cmd>Telescope diagnostics<CR>", { desc = "telescope diagnostics" })
-map("n", "<leader>fB", "<cmd>Telescope builtin<CR>", { desc = "telescope builtin" })
+map("n", "<leader>fb", "<cmd>Telescope live_grep grep_open_files=true<CR>", { desc = "telescope live grep (open buffers)" })
+map("n", "<leader>fB", "<cmd>Telescope buffers<CR>", { desc = "telescope find buffers" })
 map("n", "<leader>gb", "<cmd>Telescope git_branches<CR>", { desc = "git telescope branches" })
 -- en mode diff, garde le ]c / [c natif ; dans les .ipynb, le mapping local de jupynb prend le dessus
 map("n", "]c", function()

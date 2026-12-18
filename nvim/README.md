@@ -249,13 +249,13 @@ Liste complete des `[` / `]` natifs : [vim.md](vim.md).
 | n | `<leader>fg` | live grep |
 | n | `<leader>fw` | grep du mot sous le curseur (NvChad : live grep) |
 | n | `<leader>fz` | recherche floue dans le buffer *(NvChad)* |
-| n | `<leader>fb` | buffers *(NvChad)* |
+| n | `<leader>fb` | live grep dans les buffers ouverts (NvChad : buffers) |
+| n | `<leader>fB` | liste des buffers (NvChad : `<leader>fb`) |
 | n | `<leader>fo` | fichiers recents *(NvChad)* |
 | n | `<leader>fh` | pages d'aide *(NvChad)* |
 | n | `<leader>fc` | commandes |
 | n | `<leader>fr` | reprendre la derniere recherche |
 | n | `<leader>fd` | diagnostics |
-| n | `<leader>fB` | liste des pickers telescope (builtin) |
 | n | `<leader>ma` | marks *(NvChad)* |
 | n | `<leader>ds` | symboles du document LSP (NvChad : diagnostics loclist) |
 | n | `<leader>ws` | symboles du workspace LSP |
@@ -301,7 +301,7 @@ Liste complete des `[` / `]` natifs : [vim.md](vim.md).
 |--------|-------|--------|
 | `<leader>h` | NvChad : nouveau terminal horizontal | libere pour harpoon (`<leader>h*`), `vim.keymap.del` dans `mappings.lua` |
 | `<leader>v` | NvChad : nouveau terminal vertical | supprime (`<A-v>` reste) |
-| `<leader>fb` (custom) | telescope builtin | deplace sur `<leader>fB`, `<leader>fb` redevient buffers |
+| `<leader>fB` (custom) | telescope builtin | jamais utilise, `:Telescope builtin` reste dispo ; `<leader>fB` reprend la liste des buffers |
 | `p` (visual) | coller sans ecraser le presse-papier | inutile : `P` natif fait pareil |
 | `<leader>p` (visual) | coller et copier le texte remplace | inutile : c'est le `p` natif |
 | `<leader>gd` | gitsigns `diffthis HEAD` | supprime avec le plugin git diff |
