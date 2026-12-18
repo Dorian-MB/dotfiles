@@ -114,4 +114,13 @@ config.keys = {
 	},
 }
 
+-- Ctrl(+Shift)+1..9 : session N dans tuios. Sans CSI u le terminal envoie juste
+-- le chiffre, et wezterm garde Ctrl+Shift+N pour ses onglets. phys: = touche
+-- physique, pour que ça marche aussi en AZERTY.
+for i = 1, 9 do
+	local csi = "\x1b[" .. (48 + i) .. ";5u"
+	table.insert(config.keys, { key = "phys:" .. i, mods = "CTRL", action = wezterm.action.SendString(csi) })
+	table.insert(config.keys, { key = "phys:" .. i, mods = "CTRL|SHIFT", action = wezterm.action.SendString(csi) })
+end
+
 return config

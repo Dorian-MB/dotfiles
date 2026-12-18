@@ -19,3 +19,4 @@ Leader : **`Ctrl+<`** (1 seconde pour taper la touche suivante).
 | `Leader` puis `z` | agrandir / réduire le pane actif |
 | `Ctrl+Entrée` / `Shift+Entrée` | envoyés à nvim comme `<C-CR>` / `<S-CR>` |
 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | laissés à nvim (`<C-Tab>`) au lieu de changer d'onglet |
+| `Ctrl+1..9` / `Ctrl+Shift+1..9` | envoyés en CSI u (`Ctrl+N`) pour tuios (session N), au lieu de changer d'onglet |

@@ -133,6 +133,16 @@ leader_key = "ctrl+w"
 
 [keybindings.global]
 launcher = []
+# ctrl+(shift+)1..9 : espace N (session) sans préfixe, comme herdr.
+switch_session_1 = ["ctrl+1", "ctrl+shift+1"]
+switch_session_2 = ["ctrl+2", "ctrl+shift+2"]
+switch_session_3 = ["ctrl+3", "ctrl+shift+3"]
+switch_session_4 = ["ctrl+4", "ctrl+shift+4"]
+switch_session_5 = ["ctrl+5", "ctrl+shift+5"]
+switch_session_6 = ["ctrl+6", "ctrl+shift+6"]
+switch_session_7 = ["ctrl+7", "ctrl+shift+7"]
+switch_session_8 = ["ctrl+8", "ctrl+shift+8"]
+switch_session_9 = ["ctrl+9", "ctrl+shift+9"]
 
 [keybindings.prefix_mode]
 # s : aller dans la sidebar (sortir : Échap ou s). Le scrollback passe par ctrl+p.
@@ -184,17 +194,6 @@ switch_workspace_6 = ["6"]
 switch_workspace_7 = ["7"]
 switch_workspace_8 = ["8"]
 switch_workspace_9 = ["9"]
-# ctrl+1..9 : espace N (session), comme herdr. shift+1 n'existe pas : le
-# terminal envoie « ! ».
-switch_session_1 = ["ctrl+1"]
-switch_session_2 = ["ctrl+2"]
-switch_session_3 = ["ctrl+3"]
-switch_session_4 = ["ctrl+4"]
-switch_session_5 = ["ctrl+5"]
-switch_session_6 = ["ctrl+6"]
-switch_session_7 = ["ctrl+7"]
-switch_session_8 = ["ctrl+8"]
-switch_session_9 = ["ctrl+9"]
 
 # alt / alt+shift libérés pour AeroSpace : tout passe par le préfixe.
 [keybindings.window_management]
