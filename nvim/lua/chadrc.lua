@@ -26,6 +26,11 @@ M.base46 = {
         -- #585b70 = surface2 de Catppuccin.
         Visual = { bg = "#585b70" },
     },
+    -- le code "unnecessary" du LSP (imports inutilisés...) n'est plus grisé comme un commentaire.
+    -- hl_add et non hl_override : base46 ne définit pas ce groupe, l'override serait ignoré.
+    hl_add = {
+        DiagnosticUnnecessary = {},
+    },
 }
 
 M.nvdash = { load_on_startup = true }
