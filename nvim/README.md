@@ -245,7 +245,9 @@ Liste complete des `[` / `]` natifs : [vim.md](vim.md).
 ### Telescope
 | Mode | Touche | Action |
 |------|--------|--------|
-| n | `<leader>ff` / `<leader>fa` | fichiers / tous les fichiers (caches, ignores) *(NvChad)* |
+| n | `<leader>ff` | fichiers *(NvChad)* |
+| n | `<leader>fa` | fichiers + ignores, sans les caches (NvChad : aussi les caches) |
+| n | `<leader>fA` | tous les fichiers (caches + ignores) |
 | n | `<leader>fg` | live grep |
 | n | `<leader>fw` | grep du mot sous le curseur (NvChad : live grep) |
 | n | `<leader>fz` | recherche floue dans le buffer *(NvChad)* |

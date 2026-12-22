@@ -82,6 +82,9 @@ map({ "i", "n", "t" }, "<A-o>", function()
     require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
 end, { desc = "terminal toggleable horizontal term" })
 
+-- NvChad's default also passes hidden=true, which pulls in .venv & co
+map("n", "<leader>fa", "<cmd>Telescope find_files follow=true no_ignore=true<CR>", { desc = "telescope find all files (ignored, not hidden)" })
+map("n", "<leader>fA", "<cmd>Telescope find_files follow=true no_ignore=true hidden=true<CR>", { desc = "telescope find all files (ignored + hidden)" })
 map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "telescope live grep" })
 map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "telescope current word" })
 map("n", "<leader>fc", "<cmd>Telescope commands<CR>", { desc = "telescope commands" })
