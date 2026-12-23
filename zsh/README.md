@@ -55,7 +55,7 @@ Mode emacs (`set -o emacs`).
 | `ls`, `ll`, `la`, `lt` | `eza` (simple, liste + git, avec cachés, arbre à 2 niveaux) |
 | `lls`, `las`, `lts` | pareil avec la taille totale des dossiers |
 | `l` | le vrai `ls` |
-| `vi` | `nvim` (sur Mac seulement : `vi12` Homebrew, `vi11` `/opt/nvim`) |
+| `vi` | `nvim` (sur Mac seulement : `vi13` Homebrew, `vi12` `/opt/nvim-0.12`) |
 | `py` | `python` (le venv actif, sinon `~/.venvs/nvim`) |
 | `activate-base-env` | active `~/.venvs/base/venv3.14` |
 | `cl`, `cc` | `clear`, `claude` |
