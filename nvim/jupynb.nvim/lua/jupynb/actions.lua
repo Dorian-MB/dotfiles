@@ -326,7 +326,7 @@ function M.show_output(buf)
   vim.bo[scratch].bufhidden = "wipe"
   vim.cmd("botright split")
   vim.api.nvim_win_set_buf(0, scratch)
-  vim.api.nvim_win_set_height(0, math.min(#lines + 1, 20))
+  vim.api.nvim_win_resize(0, -1, math.min(#lines + 1, 20))
   vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = scratch, nowait = true })
 end
 
