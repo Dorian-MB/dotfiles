@@ -24,7 +24,6 @@ return {
                 "netrwPlugin",
                 "netrwSettings",
                 "netrwFileHandlers",
-                "dir", -- 0.13 directory browser that replaces netrw: kept off like netrw, use nvim-tree
                 "matchit",
                 "tar",
                 "tarPlugin",

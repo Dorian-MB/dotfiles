@@ -191,7 +191,7 @@ curseur n'est pas dedans : `ci(` sur le `p` de `print("aaa")` donne `print()`.
 | o, x | `iq` / `aq` | n'importe quels guillemets `"` `'` `` ` `` |
 | o, x | `ib` / `ab` | n'importe quelles parentheses `()` `[]` `{}` (natif : seulement `()`) |
 | o, x | `it` / `at` | balise HTML |
-| o, x | `in(` / `il(` | la paire **suivante** / **precedente** (`cin"`, `dil(`...) |
+| o, x | `in(` / `iN(` | la paire **suivante** / **precedente** (`cin"`, `diN(`...). `N` et non `l` : `il`/`al` sont natifs depuis nvim 0.13 |
 | n, x, o | `g[` / `g]` | aller au debut / a la fin du text object (`g[(`) |
 
 ### Mode insert (style readline / Ghostty `option-as-alt`)

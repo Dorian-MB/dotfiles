@@ -4,5 +4,6 @@ return {
     "nvim-mini/mini.ai",
     version = "*",
     event = "VeryLazy",
-    opts = {},
+    -- "last" moved off il/al: nvim 0.13 uses them (inner line / whole buffer)
+    opts = { mappings = { around_last = "aN", inside_last = "iN" } },
 }

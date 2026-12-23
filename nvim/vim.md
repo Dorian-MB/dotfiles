@@ -168,6 +168,7 @@ Exemples avec le curseur sur `|`, resultat apres `d` :
 | `<` | chevrons | `Vec<i3\|2>` | `Vec<>` | `Vec` |
 | `"` `'` `` ` `` | guillemets (sur la meme ligne) | `print("aa\|a")` | `print("")` | `print()` |
 | `t` | balise HTML / XML | `<b>te\|xt</b>` | `<b></b>` | (rien) |
+| `l` **+** | ligne (nvim 0.13) : `il` sans l'indentation ni les espaces de fin, `al` = **tout le fichier** | `    foo\|(x)  ` | seuls les espaces restent | (fichier vide) |
 
 - `a` + mot ou guillemets prend aussi l'**espace** autour, d'ou `foo.baz` et `ddd ccc`.
 - Avec un nombre, on sort d'un niveau : dans `f(g(|x))`, `d2i(` donne `f()`.
